@@ -13,6 +13,7 @@ React + TypeScript + Vite 기반의 프론트엔드 프로젝트입니다.
 - **Tailwind CSS** - 스타일링
 - **shadcn/ui** - 헤드리스 UI
 - **react-hook-form + zod** - 폼 & 유효성 검증
+- **swagger-typescript-api** - Swagger to TypeScript 코드 생성
 - **Biome** - 린팅 및 포매팅
 - **pnpm** - 패키지 매니저
 
