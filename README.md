@@ -1,28 +1,104 @@
-# React Start Kit
+# SWYP Web 11기 Team 4 Frontend
 
-## 1. 기술 스택
+React + TypeScript + Vite 기반의 프론트엔드 프로젝트입니다.
 
-1. 프레임워크: react
-2. 번들러 : vite
-3. 언어 : typescript
-4. 라우터 제어 : react-router
-5. 네트워크 호출 : axios
-6. 비동기 상태 제어 : @tanstack/react-query
-7. 전역 상태 관리 : zustand -> redux/toolkit
-8. 스타일링 : tailwindcss
-9. 애니메이션 제어 : motion/react (예전 이름 framer-motion) - 설치는 motion만
-10. 헤드리스 UI(headless ui) : shadcn-ui
-11. 폼 & 유효성 검증 : react-hook-form + zod
-12. 컴포넌트 문서화 : storybook
-13. 데이터 목킹 : msw
-14. 날짜, 시간 변환 : dayjs
-15. 단위/통합 테스트 작성 : vitest (요즘은 잘 작성 안함)
-16. e2e 테스트 : playwright or cypress (요즘은 거의 playwright)
-17. 아이콘 프리셋 : lucide-react
+## 기술 스택
 
-## 패키지 설치 및 삭제
+- **React 19** - UI 라이브러리
+- **TypeScript** - 타입 안정성
+- **Vite** - 빌드 도구 (SWC 플러그인 사용)
+- **TanStack Query** - 서버 상태 관리 (캐싱 자동)
+- **Zustand** - 전역 상태 관리 (유저 정보, 테마 등)
+- **React Router** - 라우팅
+- **Tailwind CSS** - 스타일링
+- **shadcn/ui** - 헤드리스 UI
+- **react-hook-form + zod** - 폼 & 유효성 검증
+- **Biome** - 린팅 및 포매팅
+- **pnpm** - 패키지 매니저
 
-- `pnpm install or pnpm` : pakage.json에 지정된 모든 dependencies 설치
-- `pnpm add` : n개 혹은 한개의 패키지만 설치할 때
-- `pnpm add -D` : devDependencies에 설치할 때 (src 개발소스에서 import하지 않는 패키지)
-- `pnpm remove`: 패키지를 제거할 때
+## 시작하기
+
+### 사전 요구사항
+
+- Node.js 18 이상
+- pnpm 8 이상
+
+### 설치
+
+```bash
+pnpm install
+```
+
+### 개발 서버 실행
+
+```bash
+pnpm dev
+```
+
+## 아키텍처
+
+이 프로젝트는 **Feature-Sliced Design (FSD)** 아키텍처를 따릅니다.
+
+### 레이어 계층 구조
+
+```
+app > pages > features > entities > shared
+```
+
+- **상위 레이어는 하위 레이어를 import 할 수 있음**
+- **하위 레이어는 상위 레이어를 import 할 수 없음**
+- **같은 레이어의 slice 간 import 금지**
+
+### 프로젝트 구조
+
+```
+src/
+├── app/                  # 앱 동작에 필수적인 설정 (main.tsx 포함)
+│   ├── main.tsx          # 엔트리 포인트
+│   ├── mocks/            # MSW 설정
+│   ├── routes/           # Router 설정
+│   └── styles/           # 전역 스타일
+│
+├── pages/                # 페이지 UI 컴포넌트
+│   └── [page-name]/
+│       └── ui/           # UI 컴포넌트만
+│
+├── features/             # pages 간 공유 UI (선택적 사용)
+│   └── [feature-name]/
+│       └── ui/           # 공유 UI 컴포넌트
+│
+├── entities/             # 데이터 원형 및 서버 호출
+│   └── [entity]/
+│       ├── api/          # API 호출 함수, mock handlers
+│       ├── config/       # mock data, 상수
+│       └── model/        # 타입 정의 (DTO), query factory
+│
+└── shared/               # 전역 공유 리소스
+    ├── lib/              # API 클라이언트 (axios), 유틸리티
+    ├── ui/               # 공통 UI 컴포넌트
+    ├── config/           # 환경 설정
+    ├── type/             # 공통 타입
+    └── store/            # 전역 상태 (Zustand)
+```
+
+### Segments 규칙
+
+- `pages`, `features`, `entities` 레이어: `ui`, `api`, `model`, `lib`, `config` 만 사용
+- `app`, `shared` 레이어: 커스텀 segment 허용
+- `src/` 폴더에 레이어 외 별도 파일 금지
+
+## 상태 관리 전략
+
+1. **서버 데이터**: TanStack Query (캐싱 자동)
+2. **전역 상태** (유저 정보, 테마 등): Zustand
+3. **폼**: React Hook Form + Zod
+4. **로컬 UI 상태**: useState
+
+## 클라이언트 기본 설정
+
+- axios/fetch 인스턴스 생성
+- baseURL, timeout 설정
+- 인터셉터 (토큰 자동 추가, 에러 처리)
+- TanStack Query 기본 설정 (QueryClient, defaultOptions)
+
+더 자세한 컨벤션은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참조하세요.

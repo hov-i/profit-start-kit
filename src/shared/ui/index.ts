@@ -1,1 +1,1 @@
-export { withQueryProvider } from "./with-query-provider";
+export { Button } from "./button";

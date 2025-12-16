@@ -1,4 +1,4 @@
-import type { ResponseDTO } from "@/types";
+import type { ResponseDTO } from "@/shared/type";
 
 export interface Home {
   id: string;
