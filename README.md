@@ -1,4 +1,4 @@
-# SWYP Web 11기 Team 4 Frontend
+# ProfitLab 해커톤 Frontend
 
 React + TypeScript + Vite 기반의 프론트엔드 프로젝트입니다.
 
